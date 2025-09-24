@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pengaduan Siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .page { display: none; }
+        .page.active { display: block; }
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-terkirim { background-color: #dbeafe; color: #1e40af; }
+        .status-diproses { background-color: #fef9c3; color: #854d0e; }
+        .status-selesai { background-color: #dcfce7; color: #166534; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div id="app" class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <!-- Halaman Utama -->
+        <div id="home-page" class="page active">
+            <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                <h1 class="text-3xl md:text-4xl font-bold text-blue-600 mb-4">Layanan Pengaduan Siswa</h1>
+                <p class="text-gray-600 mb-8">Salurkan aspirasi dan keluhan Anda secara mudah dan aman. Laporan Anda akan membantu kami menjadi lebih baik.</p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <button onclick="navigateTo('form-page')" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md">
+                        Buat Laporan Baru
+                    </button>
+                    <button onclick="navigateTo('status-page')" class="bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-lg hover:bg-gray-300 transition duration-300">
+                        Cek Status Laporan
+                    </button>
+                </div>
+                 <div class="mt-12 border-t pt-6">
+                    <button onclick="navigateTo('login-page')" class="text-sm text-gray-500 hover:text-blue-600">Akses Pihak Sekolah</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Form Laporan -->
+        <div id="form-page" class="page">
+             <div class="bg-white p-8 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-6 text-center">Formulir Laporan Masalah</h2>
+                <form id="report-form">
+                    <div class="mb-4">
+                        <label for="nama" class="block text-gray-700 font-medium mb-2">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Masukkan nama Anda (opsional jika anonim)">
+                    </div>
+                    <div class="mb-4">
+                        <label for="kelas" class="block text-gray-700 font-medium mb-2">Kelas</label>
+                        <input type="text" id="kelas" name="kelas" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Contoh: 12 IPA 1 (opsional jika anonim)">
+                    </div>
+                    <div class="mb-6">
+                        <label for="laporan" class="block text-gray-700 font-medium mb-2">Isi Laporan</label>
+                        <textarea id="laporan" name="laporan" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Jelaskan masalah atau keluhan Anda di sini..." required></textarea>
+                    </div>
+                    <div class="mb-6 flex items-center">
+                        <input type="checkbox" id="anonim" name="anonim" class="h-5 w-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <label for="anonim" class="ml-3 text-gray-700">Kirim sebagai Anonim</label>
+                    </div>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md">Kirim Laporan</button>
+                        <button type="button" onclick="navigateTo('home-page')" class="w-full bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-lg hover:bg-gray-300 transition duration-300">Kembali</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Halaman Cek Status -->
+        <div id="status-page" class="page">
+             <div class="bg-white p-8 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-6 text-center">Pantau Status Laporan Anda</h2>
+                <form id="status-check-form" class="mb-8">
+                    <label for="kode-laporan" class="block text-gray-700 font-medium mb-2">Masukkan Kode Laporan Anda</label>
+                    <div class="flex flex-col md:flex-row gap-2">
+                        <input type="text" id="kode-laporan" name="kode-laporan" class="flex-grow w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Contoh: LAPOR-XXXXXX" required>
+                        <button type="submit" class="bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-300">Cari</button>
+                    </div>
+                </form>
+                <div id="status-result">
+                    <!-- Hasil pencarian akan ditampilkan di sini -->
+                </div>
+                <button type="button" onclick="navigateTo('home-page')" class="w-full mt-8 bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-lg hover:bg-gray-300 transition duration-300">Kembali ke Halaman Utama</button>
+            </div>
+        </div>
+
+        <!-- Halaman Login Admin -->
+        <div id="login-page" class="page">
+            <div class="bg-white p-8 rounded-xl shadow-lg max-w-md mx-auto">
+                <h2 class="text-2xl font-bold mb-6 text-center">Login Pihak Sekolah</h2>
+                 <form id="login-form">
+                    <div class="mb-4">
+                        <label for="password" class="block text-gray-700 font-medium mb-2">Password</label>
+                        <input type="password" id="password" name="password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                     <p id="login-error" class="text-red-500 text-sm mb-4 hidden">Password salah.</p>
+                    <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300">Login</button>
+                    <button type="button" onclick="navigateTo('home-page')" class="w-full mt-4 bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-lg hover:bg-gray-300 transition duration-300">Batal</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Halaman Admin -->
+        <div id="admin-page" class="page">
+            <div class="bg-white p-8 rounded-xl shadow-lg">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Dasbor Laporan Masuk</h2>
+                    <button onclick="logout()" class="text-sm text-red-500 hover:text-red-700 font-medium">Logout</button>
+                </div>
+                <div id="report-list" class="space-y-6">
+                    <!-- Daftar laporan akan ditampilkan di sini -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal Notifikasi -->
+        <div id="notification-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden">
+            <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full text-center">
+                <h3 id="modal-title" class="text-xl font-bold mb-4"></h3>
+                <p id="modal-message" class="text-gray-600 mb-6"></p>
+                <button onclick="closeModal()" class="bg-blue-600 text-white font-semibold py-2 px-8 rounded-lg hover:bg-blue-700 transition duration-300">Tutup</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        // Import fungsi yang diperlukan dari Firebase SDK
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, doc, onSnapshot, updateDoc, serverTimestamp, orderBy } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Konfigurasi Firebase Anda
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // Inisialisasi Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        
+        let userId = null;
+        let unsubscribeReports = null;
+
+        // Listener status otentikasi
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                userId = user.uid;
+                console.log("User authenticated with UID:", userId);
+            } else {
+                console.log("User is signed out.");
+            }
+        });
+        
+        // Fungsi untuk login
+        async function authenticateUser() {
+             if (initialAuthToken) {
+                try {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } catch (error) {
+                    console.error("Error signing in with custom token, falling back to anonymous", error);
+                    await signInAnonymously(auth);
+                }
+            } else {
+                await signInAnonymously(auth);
+            }
+        }
+        
+        authenticateUser();
+        
+        // --- Navigasi Halaman ---
+        window.navigateTo = (pageId) => {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // --- Logika Form Laporan ---
+        const reportForm = document.getElementById('report-form');
+        const isAnonimCheckbox = document.getElementById('anonim');
+        const namaInput = document.getElementById('nama');
+        const kelasInput = document.getElementById('kelas');
+
+        isAnonimCheckbox.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                namaInput.disabled = true;
+                kelasInput.disabled = true;
+                namaInput.value = '';
+                kelasInput.value = '';
+                namaInput.placeholder = 'Tidak dapat diisi (anonim)';
+                kelasInput.placeholder = 'Tidak dapat diisi (anonim)';
+            } else {
+                namaInput.disabled = false;
+                kelasInput.disabled = false;
+                namaInput.placeholder = 'Masukkan nama Anda (opsional jika anonim)';
+                kelasInput.placeholder = 'Contoh: 12 IPA 1 (opsional jika anonim)';
+            }
+        });
+
+        reportForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const reportCode = `LAPOR-${Math.random().toString(36).substr(2, 6).toUpperCase()}`;
+            
+            try {
+                const docData = {
+                    kode: reportCode,
+                    nama: isAnonimCheckbox.checked ? 'Anonim' : namaInput.value || 'Tidak disebutkan',
+                    kelas: isAnonimCheckbox.checked ? 'Anonim' : kelasInput.value || 'Tidak disebutkan',
+                    laporan: reportForm.laporan.value,
+                    isAnonim: isAnonimCheckbox.checked,
+                    status: 'Terkirim',
+                    tindakLanjut: '',
+                    timestamp: serverTimestamp(),
+                    pelaporId: userId
+                };
+                
+                await addDoc(collection(db, `/artifacts/${appId}/public/data/laporan`), docData);
+
+                showModal('Laporan Terkirim!', `Laporan Anda berhasil dikirim. Harap simpan kode ini untuk memantau status: <strong>${reportCode}</strong>`);
+                reportForm.reset();
+                namaInput.disabled = false;
+                kelasInput.disabled = false;
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                showModal('Gagal!', 'Terjadi kesalahan saat mengirim laporan. Silakan coba lagi.');
+            }
+        });
+        
+        // --- Logika Cek Status ---
+        const statusCheckForm = document.getElementById('status-check-form');
+        const statusResultDiv = document.getElementById('status-result');
+
+        statusCheckForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const reportCode = document.getElementById('kode-laporan').value.trim();
+            statusResultDiv.innerHTML = '<p class="text-center text-gray-500">Mencari laporan...</p>';
+
+            const q = query(collection(db, `/artifacts/${appId}/public/data/laporan`), where("kode", "==", reportCode));
+
+            try {
+                const querySnapshot = await getDocs(q);
+                if (querySnapshot.empty) {
+                    statusResultDiv.innerHTML = '<p class="text-center text-red-500 font-medium">Laporan dengan kode tersebut tidak ditemukan.</p>';
+                } else {
+                    const report = querySnapshot.docs[0].data();
+                    const date = report.timestamp ? report.timestamp.toDate().toLocaleString('id-ID') : 'Tidak ada tanggal';
+                    statusResultDiv.innerHTML = `
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="font-bold text-lg">${report.nama} (${report.kelas})</h4>
+                                    <p class="text-sm text-gray-500">Kode: ${report.kode} | Dibuat: ${date}</p>
+                                </div>
+                                <span class="status-badge status-${report.status.toLowerCase()}">${report.status}</span>
+                            </div>
+                            <p class="mb-4 bg-gray-50 p-4 rounded-md"><strong>Laporan:</strong><br>${report.laporan}</p>
+                            <div class="bg-blue-50 p-4 rounded-md">
+                                <h5 class="font-semibold mb-2">Tindak Lanjut dari Sekolah:</h5>
+                                <p>${report.tindakLanjut || 'Belum ada tindak lanjut dari sekolah.'}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error("Error getting document:", error);
+                statusResultDiv.innerHTML = '<p class="text-center text-red-500 font-medium">Terjadi kesalahan saat mengambil data.</p>';
+            }
+        });
+        
+        // --- Logika Admin ---
+        const loginForm = document.getElementById('login-form');
+        
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const password = loginForm.password.value;
+            // Password ini hanya untuk demonstrasi. Dalam aplikasi nyata, gunakan sistem otentikasi yang aman.
+            if (password === 'sekolah123') { 
+                document.getElementById('login-error').classList.add('hidden');
+                navigateTo('admin-page');
+                loadAdminReports();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        });
+        
+        window.logout = () => {
+             if (unsubscribeReports) {
+                unsubscribeReports(); // Hentikan listener onSnapshot
+                unsubscribeReports = null;
+            }
+            navigateTo('home-page');
+            document.getElementById('login-form').reset();
+        }
+        
+        function loadAdminReports() {
+            const reportsCollection = collection(db, `/artifacts/${appId}/public/data/laporan`);
+            // Mengurutkan berdasarkan timestamp, laporan terbaru di atas
+            const q = query(reportsCollection);
+
+            unsubscribeReports = onSnapshot(q, (querySnapshot) => {
+                const reportListDiv = document.getElementById('report-list');
+                if (querySnapshot.empty) {
+                    reportListDiv.innerHTML = '<p class="text-center text-gray-500">Belum ada laporan yang masuk.</p>';
+                    return;
+                }
+                
+                let reportsHtml = '';
+                const sortedDocs = querySnapshot.docs.sort((a, b) => {
+                    const timeA = a.data().timestamp?.toMillis() || 0;
+                    const timeB = b.data().timestamp?.toMillis() || 0;
+                    return timeB - timeA;
+                });
+                
+                sortedDocs.forEach(doc => {
+                    const report = doc.data();
+                    const date = report.timestamp ? report.timestamp.toDate().toLocaleString('id-ID') : 'N/A';
+                    
+                    reportsHtml += `
+                        <div class="border border-gray-200 rounded-lg p-6 transition hover:shadow-md">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="font-bold text-lg">${report.nama}</h4>
+                                    <p class="text-sm text-gray-500">${report.kode} | ${date}</p>
+                                </div>
+                                <span class="status-badge status-${report.status.toLowerCase()}">${report.status}</span>
+                            </div>
+                            <p class="mb-4 bg-gray-50 p-3 rounded-md">${report.laporan}</p>
+                            
+                            <div class="mt-4">
+                                <label for="tindakLanjut-${doc.id}" class="block text-sm font-medium text-gray-700 mb-1">Beri Tanggapan / Tindak Lanjut</label>
+                                <textarea id="tindakLanjut-${doc.id}" rows="3" class="w-full p-2 border border-gray-300 rounded-lg">${report.tindakLanjut || ''}</textarea>
+                                
+                                <div class="flex flex-col md:flex-row gap-4 mt-3 items-center">
+                                    <div class="w-full md:w-1/2">
+                                        <label for="status-${doc.id}" class="text-sm font-medium text-gray-700">Ubah Status</label>
+                                        <select id="status-${doc.id}" class="w-full p-2 border border-gray-300 rounded-lg mt-1">
+                                            <option value="Terkirim" ${report.status === 'Terkirim' ? 'selected' : ''}>Terkirim</option>
+                                            <option value="Diproses" ${report.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+                                            <option value="Selesai" ${report.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                                        </select>
+                                    </div>
+                                    <div class="w-full md:w-1/2 mt-auto">
+                                        <button onclick="updateReport('${doc.id}')" class="w-full bg-green-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-700 transition duration-300">Simpan Perubahan</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                reportListDiv.innerHTML = reportsHtml;
+            });
+        }
+        
+        window.updateReport = async (docId) => {
+            const reportRef = doc(db, `/artifacts/${appId}/public/data/laporan`, docId);
+            const tindakLanjut = document.getElementById(`tindakLanjut-${docId}`).value;
+            const status = document.getElementById(`status-${docId}`).value;
+            
+            try {
+                await updateDoc(reportRef, { tindakLanjut, status });
+                showModal('Berhasil!', 'Tanggapan dan status laporan telah diperbarui.');
+            } catch (error) {
+                console.error("Error updating document: ", error);
+                showModal('Gagal!', 'Terjadi kesalahan saat memperbarui laporan.');
+            }
+        }
+        
+        // --- Logika Modal ---
+        const modal = document.getElementById('notification-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+
+        function showModal(title, message) {
+            modalTitle.textContent = title;
+            modalMessage.innerHTML = message;
+            modal.classList.remove('hidden');
+        }
+
+        window.closeModal = () => {
+            modal.classList.add('hidden');
+        }
+
+    </script>
+</body>
+</html>
